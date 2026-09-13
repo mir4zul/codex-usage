@@ -558,25 +558,11 @@ PluginComponent {
                 }
             }
 
-            function centerTopPopout() {
-                if (root.axis?.edge !== "top" || !parentPopout?.screen) return;
-                const centeredTrigger = (parentPopout.screen.width - parentPopout.triggerWidth) / 2;
-                if (parentPopout.triggerX !== centeredTrigger)
-                    parentPopout.triggerX = centeredTrigger;
-            }
-
             onParentPopoutChanged: {
                 if (!parentPopout) return;
+                // Let DMS anchor the popout to the widget on every bar edge.
                 // Keep the surface stable while using the shell's default popup animation.
                 parentPopout.fullHeightSurface = true;
-                centerTopPopout();
-            }
-            Connections {
-                target: dashboard.parentPopout
-                function onTriggerXChanged() { dashboard.centerTopPopout(); }
-                function onTriggerWidthChanged() { dashboard.centerTopPopout(); }
-                function onScreenChanged() { dashboard.centerTopPopout(); }
-                function onShouldBeVisibleChanged() { dashboard.centerTopPopout(); }
             }
             headerText: ""
             detailsText: ""
