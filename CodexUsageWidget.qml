@@ -6,6 +6,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "translations.js" as Tr
 
 PluginComponent {
@@ -294,7 +295,7 @@ PluginComponent {
     horizontalBarPill: Component {
         Row {
             spacing: Theme.spacingS
-            DankIcon {
+            DIcon {
                 name: "terminal"
                 size: 18
                 color: Theme.primary
@@ -318,7 +319,7 @@ PluginComponent {
         Column {
             spacing: Theme.spacingXS || 4
 
-            DankIcon {
+            DIcon {
                 name: "terminal"
                 size: 18
                 color: Theme.primary
@@ -597,7 +598,7 @@ PluginComponent {
                     Row {
                         width: parent.width
                         spacing: 8
-                        DankIcon { name: "terminal"; size: 24; color: Theme.primary; anchors.verticalCenter: parent.verticalCenter }
+                        DIcon { name: "terminal"; size: 24; color: Theme.primary; anchors.verticalCenter: parent.verticalCenter }
                         StyledText { id: dashboardTitle; text: "Codex Usage"; font.pixelSize: 20; font.weight: Font.Bold; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                         Rectangle {
                             width: planText.implicitWidth + 16; height: 24; radius: 12
