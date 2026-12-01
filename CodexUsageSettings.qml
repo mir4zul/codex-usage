@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -23,7 +24,7 @@ PluginSettings {
 
             Row {
                 spacing: Theme.spacingS
-                DankIcon { name: "terminal"; size: 24; color: Theme.primary }
+                DIcon { name: "terminal"; size: 24; color: Theme.primary }
                 StyledText {
                     text: "Codex Usage"
                     font.pixelSize: Theme.fontSizeLarge
